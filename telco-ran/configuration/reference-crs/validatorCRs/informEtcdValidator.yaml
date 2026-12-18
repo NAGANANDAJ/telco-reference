@@ -1,0 +1,19 @@
+# Status-only inform policy source. Does not mutate cluster state.
+# Use as its own PolicyGenerator policy at ran.openshift.io/ztp-deploy-wave "0"
+# so TALM waits for a healthy etcd ClusterOperator before later Day-1 waves
+# (for example PerformanceProfile on DualReplica). Do not bundle this CR into
+# the wave-10000 DU validator policy.
+apiVersion: config.openshift.io/v1
+kind: ClusterOperator
+metadata:
+  name: etcd
+  annotations:
+    ran.openshift.io/ztp-deploy-wave: "0"
+status:
+  conditions:
+    - type: Available
+      status: "True"
+    - type: Progressing
+      status: "False"
+    - type: Degraded
+      status: "False"
